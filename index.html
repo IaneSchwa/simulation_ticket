@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Das perfekte Ticket</title>
+<style>
+  :root{
+    --ink:#1f2a24;
+    --paper:#eceee7;
+    --surface:#ffffff;
+    --line:#e3e5dd;
+    --line-strong:#d3d7cc;
+    --muted:#6c756d;
+    --brand:#2f6b4f;
+    --brand-deep:#234f3b;
+    --found-bg:#deeee4;
+    --found-text:#1d4733;
+    --found-ring:#73b491;
+    --font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --font-mail:"Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:var(--font-ui);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:32px 20px 64px;
+  }
+  .wrap{max-width:1060px;margin:0 auto}
+
+  /* Intro */
+  .eyebrow{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--brand);font-weight:600;margin:0 0 8px;
+  }
+  h1{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:700}
+  .lede{margin:0 0 28px;color:var(--muted);max-width:60ch;font-size:15px}
+  .lede b{color:var(--ink);font-weight:600}
+
+  /* Grid */
+  .grid{display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:start}
+  @media (max-width:840px){.grid{grid-template-columns:1fr}}
+
+  /* Email card */
+  .mail{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;
+    box-shadow:0 18px 40px -28px rgba(31,42,36,.5);
+  }
+  .chrome{
+    display:flex;align-items:center;gap:7px;
+    padding:12px 16px;border-bottom:1px solid var(--line);
+    background:#fafbf8;
+  }
+  .dot{width:11px;height:11px;border-radius:50%}
+  .dot.r{background:#e6b0a6}.dot.y{background:#ecd29a}.dot.g{background:#a9cdb4}
+  .chrome .tag{
+    margin-left:auto;font-size:11px;font-weight:600;letter-spacing:.04em;
+    color:var(--brand-deep);background:var(--found-bg);
+    padding:3px 9px;border-radius:999px;
+  }
+  .mhead{padding:18px 22px 16px;border-bottom:1px solid var(--line)}
+  .subjectrow{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+  .subjectrow .lab{font-size:12px;color:var(--muted);padding-top:4px;min-width:54px;font-weight:500}
+  .meta{display:grid;grid-template-columns:54px 1fr;row-gap:6px;column-gap:10px;font-size:13px}
+  .meta .lab{color:var(--muted);font-weight:500}
+  .meta .val{color:var(--ink)}
+  .avatar{
+    width:34px;height:34px;border-radius:50%;background:var(--brand);
+    color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px;
+    flex:0 0 auto;
+  }
+  .fromline{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+  .fromline .name{font-weight:600;font-size:14px;line-height:1.25}
+  .fromline .addr{font-size:12px;color:var(--muted)}
+  .fromline .when{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+
+  .mbody{padding:20px 22px 26px;font-family:var(--font-mail);font-size:14.5px;color:#26302a}
+  .mbody p{margin:0 0 14px}
+  .mbody .greet{color:#26302a}
+  .field-lab{color:var(--muted);font-weight:600;font-family:var(--font-ui);font-size:12.5px}
+  .tested{margin:0 0 14px;padding-left:2px}
+  .tested ul{margin:6px 0 0;padding-left:20px}
+  .tested li{margin:2px 0}
+  .sig{color:var(--muted);font-size:13px;margin-top:18px}
+
+  /* Clickable hotspots */
+  .hot{
+    cursor:pointer;border-radius:5px;padding:1px 3px;margin:0 -1px;
+    background:transparent;border:none;font:inherit;color:inherit;text-align:left;
+    box-decoration-break:clone;-webkit-box-decoration-break:clone;
+    border-bottom:2px dotted var(--line-strong);
+    transition:background .18s ease,border-color .18s ease,color .18s ease;
+  }
+  .hot:hover{background:#f0f4ee;border-bottom-color:var(--found-ring)}
+  .hot:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .hot.block{display:block;width:100%;padding:6px 8px;margin:0 0 14px;border-bottom:none;border:1px dashed var(--line-strong)}
+  .hot.block:hover{border-color:var(--found-ring)}
+  .hot.found{
+    background:var(--found-bg);color:var(--found-text);
+    border-bottom:2px solid var(--found-ring);font-weight:600;
+  }
+  .hot.block.found{border:1px solid var(--found-ring)}
+  .hot .pin{
+    display:none;font-family:var(--font-ui);font-weight:700;font-size:11px;
+    color:var(--brand-deep);margin-right:5px;
+  }
+  .hot.found .pin{display:inline}
+
+  /* Checklist */
+  .panel{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:20px 20px 18px;position:sticky;top:24px;
+  }
+  @media (max-width:840px){.panel{position:static}}
+  .panel h2{font-size:16px;margin:0 0 3px;letter-spacing:-.01em}
+  .panel .sub{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+  .progress{height:7px;background:#eef1ec;border-radius:999px;overflow:hidden;margin-bottom:6px}
+  .bar{height:100%;width:0;background:var(--brand);border-radius:999px;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+  .count{font-size:12px;color:var(--muted);margin-bottom:16px;font-variant-numeric:tabular-nums}
+  .count b{color:var(--ink)}
+
+  .check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+  .check li{
+    display:flex;gap:11px;padding:9px 8px;border-radius:9px;cursor:pointer;
+    transition:background .15s ease;
+  }
+  .check li:hover{background:#f5f7f3}
+  .box{
+    flex:0 0 auto;width:20px;height:20px;border-radius:6px;margin-top:1px;
+    border:1.5px solid var(--line-strong);background:#fff;
+    display:grid;place-items:center;transition:all .2s ease;
+  }
+  .box svg{width:12px;height:12px;opacity:0;transform:scale(.5);transition:all .2s ease}
+  .check .ttl{font-size:13.5px;font-weight:600;color:var(--muted);transition:color .2s ease}
+  .check .why{font-size:12.5px;color:var(--muted);margin-top:2px;
+    max-height:0;opacity:0;overflow:hidden;transition:max-height .25s ease,opacity .25s ease,margin .25s ease}
+  .check li.done .box{background:var(--brand);border-color:var(--brand)}
+  .check li.done .box svg{opacity:1;transform:scale(1);stroke:#fff}
+  .check li.done .ttl{color:var(--ink)}
+  .check li.done .why{max-height:80px;opacity:1;margin-top:4px}
+
+  .done-banner{
+    margin-top:16px;padding:13px 14px;border-radius:10px;
+    background:var(--found-bg);border:1px solid var(--found-ring);
+    font-size:13px;color:var(--found-text);
+    display:none;
+  }
+  .done-banner.show{display:block;animation:pop .35s ease}
+  .done-banner b{display:block;margin-bottom:2px}
+  @keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+
+  .reset{
+    margin-top:16px;font:inherit;font-size:12.5px;color:var(--muted);
+    background:none;border:none;cursor:pointer;padding:4px 0;text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  .reset:hover{color:var(--ink)}
+  .reset:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Südgrat · Reparaturschmiede</p>
+  <h1>Das perfekte Ticket</h1>
+  <p class="lede">Dieses Ticket an die IT ist gut geschrieben. <b>Klick im E-Mail-Text die Bausteine an, die ein Ticket vollständig machen</b> – rechts hakst du sie damit ab. Reihenfolge egal.</p>
+
+  <div class="grid">
+    <!-- E-Mail -->
+    <div class="mail">
+      <div class="chrome">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="tag">Posteingang · support@</span>
+      </div>
+
+      <div class="mhead">
+        <div class="fromline">
+          <div class="avatar">LB</div>
+          <div>
+            <div class="name">Lena Bergmann</div>
+            <div class="addr">l.bergmann@suedgrat.de</div>
+          </div>
+          <div class="when">15.05. · 09:12</div>
+        </div>
+        <div class="meta">
+          <span class="lab">An</span><span class="val">support@suedgrat.de [IT]</span>
+          <span class="lab">Betreff</span>
+          <span class="val"><button class="hot" data-key="betreff"><span class="pin">✓</span>Outlook startet nach Update nicht mehr</button></span>
+        </div>
+      </div>
+
+      <div class="mbody">
+        <p class="greet">Hallo IT-Team,</p>
+        <p>seit dem <button class="hot" data-key="zeit"><span class="pin">✓</span>Windows-Update vom 14.05.</button> startet Outlook auf <button class="hot" data-key="ort"><span class="pin">✓</span>Arbeitsplatz PC-017</button> nicht mehr.</p>
+        <p><span class="field-lab">Fehlermeldung:</span><br>
+          <button class="hot" data-key="fehler"><span class="pin">✓</span>„Outlook kann nicht geöffnet werden."</button></p>
+        <div class="tested">
+          <button class="hot block" data-key="schritte">
+            <span class="pin">✓</span><span class="field-lab">Bereits getestet:</span>
+            <ul>
+              <li>Neustart durchgeführt</li>
+              <li>Outlook-Reparatur ausgeführt</li>
+            </ul>
+          </button>
+        </div>
+        <p><span class="field-lab">Auswirkung:</span><br>
+          <button class="hot" data-key="auswirkung"><span class="pin">✓</span>Der Mitarbeiter kann keine E-Mails bearbeiten.</button></p>
+        <p><span class="field-lab">Priorität:</span>
+          <button class="hot" data-key="prio"><span class="pin">✓</span>Mittel</button></p>
+        <p class="sig">Viele Grüße<br>Lena (Azubi, Showroom)</p>
+      </div>
+    </div>
+
+    <!-- Checkliste -->
+    <aside class="panel">
+      <h2>Was macht dieses Ticket perfekt?</h2>
+      <p class="sub">7 Bausteine – finde sie im Text.</p>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <p class="count"><b id="num">0</b> / 7 gefunden</p>
+
+      <ul class="check" id="check">
+        <li data-key="betreff"><span class="box">✓CHK</span><div><div class="ttl">Aussagekräftiger Betreff</div><div class="why">Auf einen Blick klar, worum es geht – kein „Hilfe!" oder „Problem".</div></div></li>
+        <li data-key="zeit"><span class="box">✓CHK</span><div><div class="ttl">Zeitpunkt &amp; Auslöser</div><div class="why">Seit wann, wodurch ausgelöst? Hilft, die Ursache einzugrenzen.</div></div></li>
+        <li data-key="ort"><span class="box">✓CHK</span><div><div class="ttl">Gerät &amp; Standort</div><div class="why">Welches Gerät, wo? Sonst muss die IT erst suchen.</div></div></li>
+        <li data-key="fehler"><span class="box">✓CHK</span><div><div class="ttl">Genaue Fehlermeldung</div><div class="why">Der echte Wortlaut – nicht nur „geht nicht".</div></div></li>
+        <li data-key="schritte"><span class="box">✓CHK</span><div><div class="ttl">Bereits unternommene Schritte</div><div class="why">Zeigt, was schon probiert wurde – spart Doppelarbeit.</div></div></li>
+        <li data-key="auswirkung"><span class="box">✓CHK</span><div><div class="ttl">Auswirkung</div><div class="why">Was bedeutet das für die Arbeit? Bestimmt die Priorität mit.</div></div></li>
+        <li data-key="prio"><span class="box">✓CHK</span><div><div class="ttl">Priorität</div><div class="why">Wie dringend? Niedrig · Mittel · Hoch.</div></div></li>
+      </ul>
+
+      <div class="done-banner" id="banner">
+        <b>Perfektes Ticket!</b>
+        Alle 7 Bausteine gefunden. Mit diesen Infos kann die IT direkt loslegen – ohne eine einzige Rückfrage.
+      </div>
+
+      <button class="reset" id="reset">Zurücksetzen</button>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+  var checkSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-12"/></svg>';
+  // replace placeholder check boxes with real svg
+  document.querySelectorAll('.box').forEach(function(b){ b.innerHTML = checkSVG; });
+
+  var TOTAL = 7;
+  var hots  = Array.prototype.slice.call(document.querySelectorAll('.hot'));
+  var items = {};
+  document.querySelectorAll('.check li').forEach(function(li){ items[li.dataset.key] = li; });
+  var bar = document.getElementById('bar');
+  var num = document.getElementById('num');
+  var banner = document.getElementById('banner');
+
+  // make hotspots keyboard-friendly
+  hots.forEach(function(h){
+    h.setAttribute('aria-pressed','false');
+    h.addEventListener('click', function(){ toggle(h.dataset.key); });
+  });
+  // clicking a checklist row also toggles + flashes the span
+  Object.keys(items).forEach(function(key){
+    items[key].addEventListener('click', function(){ toggle(key, true); });
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    Object.keys(items).forEach(function(k){ setState(k,false); });
+    update();
+  });
+
+  function toggle(key, flash){
+    var on = !items[key].classList.contains('done');
+    setState(key, on);
+    if(flash && on){
+      var span = document.querySelector('.hot[data-key="'+key+'"]');
+      if(span){ span.scrollIntoView({block:'center',behavior:'smooth'}); }
+    }
+    update();
+  }
+
+  function setState(key, on){
+    var li = items[key];
+    var span = document.querySelector('.hot[data-key="'+key+'"]');
+    li.classList.toggle('done', on);
+    if(span){ span.classList.toggle('found', on); span.setAttribute('aria-pressed', on?'true':'false'); }
+  }
+
+  function update(){
+    var done = Object.keys(items).filter(function(k){ return items[k].classList.contains('done'); }).length;
+    num.textContent = done;
+    bar.style.width = (done/TOTAL*100)+'%';
+    banner.classList.toggle('show', done===TOTAL);
+  }
+
+  update();
+})();
+</script>
+</body>
+</html>
